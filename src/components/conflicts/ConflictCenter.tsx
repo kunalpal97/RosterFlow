@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { MonthPicker } from "@/components/ui/date-picker";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { SessionUser } from "@/types";
 
 interface ConflictRecord {
@@ -151,9 +152,11 @@ export function ConflictCenter({ user }: { user: SessionUser }) {
       </Card>
 
       {loading ? (
-        <Card className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          Loading conflicts...
-        </Card>
+        <div className="space-y-2.5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-xl" />
+          ))}
+        </div>
       ) : filtered.length === 0 ? (
         <Card className="p-8 text-center space-y-2">
           <CheckCircle2 className="h-7 w-7 text-emerald-500 mx-auto" />

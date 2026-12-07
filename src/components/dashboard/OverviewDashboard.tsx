@@ -16,6 +16,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MonthPicker } from "@/components/ui/date-picker";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface DashboardData {
   kpis: {
@@ -90,9 +91,21 @@ export function OverviewDashboard({
 
   if (loading || !data) {
     return (
-      <Card className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-        Loading RosterFlow metrics...
-      </Card>
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-8 w-56" />
+          <Skeleton className="h-9 w-44" />
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-xl" />
+          ))}
+        </div>
+        <div className="grid md:grid-cols-2 gap-4">
+          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-32 w-full rounded-xl" />
+        </div>
+      </div>
     );
   }
 
